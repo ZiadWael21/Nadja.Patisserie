@@ -50,19 +50,17 @@ html[lang=en] .story h2,html[lang=en] .menu h2,html[lang=en] .cater h2,html[lang
 .cols{columns:2 300px;column-gap:40px}
 .cols .row{break-inside:avoid}
 .small{text-align:center;color:var(--soft);font-size:15px}
-.cater{background:#FBD6D9;color:var(--ink)}
-.cater .wrap{max-width:760px}
-.cater ul{padding-inline-start:22px}
-.cater li{margin-bottom:8px}
-.cater .btn{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-top:14px}
-.cater .btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
-#catList{margin-top:26px}
-.tw{overflow-x:auto;border:1px solid rgba(0,0,0,.25);border-radius:14px}
-.cater table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
-.cater th{background:rgba(0,0,0,.08);text-align:start;padding:10px 14px;font-family:var(--hf)}
-.cater td{padding:8px 14px;border-top:1px solid rgba(0,0,0,.15)}
-.cater td:not(:first-child){white-space:nowrap;font-weight:700}
-.cater .note{font-size:14.5px;opacity:.85;margin-top:12px}
+.secs{max-width:780px;margin:0 auto 22px}
+.cat.wide{grid-column:1/-1}
+.cat p{margin:0 0 8px}
+.cat ul{padding-inline-start:22px;margin:8px 0 14px}
+.pr{text-align:end;line-height:1.5}
+.pr small{display:block;font-weight:600;font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.ct{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
+.ct th{background:rgba(0,0,0,.08);text-align:start;padding:10px 14px;font-family:var(--hf)}
+.ct td{padding:8px 14px;border-top:1px solid rgba(0,0,0,.15)}
+.ct td:not(:first-child){white-space:nowrap;font-weight:700}
 .contact{text-align:center}
 .contact address{font-style:normal;max-width:40ch;margin:0 auto 8px}
 .contact .acts{margin:18px 0 22px}
@@ -97,24 +95,9 @@ footer a{font-weight:700;color:var(--ink)}
 <section class="menu" id="menu"><div class="wrap">
 <h2 style="text-align:center" data-ar="قائمة المنتجات والأسعار" data-en="Menu & Prices"></h2>
 <div class="tabs" role="tablist" id="tabs"></div>
-<div id="list" class="cat"></div>
-<p class="small" data-ar="الأسعار بالجنيه المصري، والأصناف المعروضة جزء من القائمة الكاملة." data-en="Prices in Egyptian pounds. Items shown are part of the full menu."></p>
+<div id="list" class="secs"></div>
+<p class="small"><span data-ar="الأسعار بالجنيه المصري ولا تشمل التوصيل." data-en="Prices in Egyptian pounds; delivery not included."></span></p>
 </div></section>
-
-<section class="cater" id="cater"><div class="wrap">
-<h2 data-ar="كاترينج حلواني نادچا" data-en="NADJA Catering"></h2>
-<div class="orn">✦</div>
-<p data-ar="ميني ساندوتش، تارت، ميني شو وإكلير، كب كيك وغيرهم للحفلات والمناسبات. الأسعار للحد الأدنى للكمية، ومع زيادة الكمية بنعمل خصم إضافي." data-en="Mini sandwiches, tarts, mini choux and éclairs, cupcakes and more for parties and events. Prices are for the minimum quantity; larger orders get an extra discount."></p>
-<ul>
-<li data-ar="الحجز قبل ميعاد التسليم بـ 5 أيام لحفلات أعياد الميلاد." data-en="Book 5 days before delivery for birthday parties."></li>
-<li data-ar="الحجز قبل ميعاد التسليم بـ 15 يومًا لحفلات الخطوبة والأفراح." data-en="Book 15 days before delivery for engagement parties and weddings."></li>
-<li data-ar="الأسعار لا تشمل التوصيل والديكور (Setup)." data-en="Prices do not include delivery or decoration (setup)."></li>
-</ul>
-<button class="btn" id="catBtn" type="button" aria-expanded="false" aria-controls="catList"></button>
-<div id="catList" hidden>
-<div class="tw"><table><thead><tr><th data-ar="الصنف" data-en="Item"></th><th data-ar="سعر القطعة" data-en="Price per piece"></th><th data-ar="أقل كمية للطلب" data-en="Minimum order"></th></tr></thead><tbody id="catBody"></tbody></table></div>
-<p class="note" data-ar="الأسعار للحد الأدنى للكمية من كل صنف، ومع زيادة الكمية بنعمل خصم إضافي. الأسعار لا تشمل التوصيل والديكور (Setup)." data-en="Prices are for the minimum quantity of each item; larger quantities receive an extra discount. Prices do not include delivery or decoration (setup)."></p>
-</div></div></section>
 
 <section class="contact" id="contact"><div class="wrap">
 <h2 data-ar="تواصل معانا" data-en="Contact us"></h2>
@@ -137,27 +120,52 @@ footer a{font-weight:700;color:var(--ink)}
 </footer>
 
 <script>
-const M=[
-{n:["كحك وبسكوت (الكيلو)","Kahk & Biscuits (per kg)"],i:[["كحك سادة","Plain kahk",675],["كحك عين جمل","Walnut kahk",850],["كحك ملبن","Malban kahk",620],["كحك عجمية","Agameya kahk",620],["كحك بندق","Hazelnut kahk",890],["كحك ملبن فستق","Pistachio malban kahk",900],["كحك مكسرات","Mixed nuts kahk",840],["كحك عجوة","Date kahk",600],["بسكوت فانيليا","Vanilla biscuits",650],["بسكوت برتقال","Orange biscuits",650]]},
-{n:["غريبة ومعمول (الكيلو)","Ghoraiba & Maamoul (per kg)"],i:[["غريبة سادة","Plain ghoraiba",680],["غريبة لوز","Almond ghoraiba",930],["غريبة فستق","Pistachio ghoraiba",1250],["غريبة مشكل","Assorted ghoraiba",1100],["معمول عجوة","Date maamoul",600],["معمول عين جمل","Walnut maamoul",940],["معمول فستق","Pistachio maamoul",1350],["معمول مشكل","Assorted maamoul",1150]]},
-{n:["بيتي فور وسابليه","Petit Four & Sablé"],i:[["بيتي فور ديلوكس (علبة)","Deluxe petit four (box)",730],["بيتي فور زبدة (علبة)","Butter petit four (box)",700],["سابليه مكسرات (علبة)","Nut sablé (box)",1100],["سابليه مربى وشيكولاتة (كيلو)","Jam & chocolate sablé (kg)",580],["لانكشير (كيلو)","Lankshir (kg)",580]]},
-{n:["إكلير وشو وتارت","Éclairs, Choux & Tarts"],i:[["ميني إكلير شيكولاتة – 12 قطعة","Chocolate mini éclair – 12 pcs",230],["ميني إكلير شيكولاتة – 20 قطعة","Chocolate mini éclair – 20 pcs",350],["ميني شو فاكهة ومكسرات – 12 قطعة","Fruit & nut mini choux – 12 pcs",230],["ميني شو فاكهة ومكسرات – 20 قطعة","Fruit & nut mini choux – 20 pcs",350],["ميني تارت عين جمل وفواكه – 16 قطعة","Walnut & fruit mini tart – 16 pcs",275],["ميني تارت عين جمل وفواكه – 36 قطعة","Walnut & fruit mini tart – 36 pcs",500]]},
-{n:["براونيز وكوكيز وسينامون","Brownies, Cookies & Cinnamon Rolls"],i:[["براونيز سادة","Plain brownie",60],["براونيز بعين الجمل","Walnut brownie",70],["كوكيز شوفان وبيكان","Oat & pecan cookie",65],["كوكيز شوفان وزبيب","Oat & raisin cookie",55],["سينامون رولز بالبيكان","Cinnamon roll, original sauce with pecan",95],["سينامون رولز شيكولاتة أو كراميل","Cinnamon roll, chocolate or caramel",80]]},
-{n:["تورتة","Cakes"],s:["18 سم (4 أشخاص) / 24 سم (8 أشخاص)","18 cm (4 persons) / 24 cm (8 persons)"],i:[["شيكولاتة","Chocolate","300 / 550"],["شيكولاتة فادج","Chocolate fudge","350 / 600"],["بلاك فورست","Black forest","325 / 575"],["وايت فورست","White forest","325 / 575"],["فواكه","Fruits","350 / 600"],["مانجو","Mango","350 / 600"],["فراولة","Strawberry","325 / 575"],["تريليتشي","Tres leches","300 / 550"],["ريد فيلفيت","Red velvet","300 / 550"],["سينامون رولز (26 سم – 12 فرد)","Cinnamon rolls (26 cm – 12 persons)",800]]},
-{n:["كيك وكب","Cakes & Cups"],i:[["إنجلش كيك فانيليا (قالب)","Vanilla English cake (loaf)",350],["إنجلش كيك شيكولاتة (قالب)","Chocolate English cake (loaf)",375],["إنجلش كيك فانيليا بالفستق (قالب)","Pistachio English cake (loaf)",450],["كب تيراميسو","Tiramisu cup",80],["كب مانجو كيك بالفستق","Mango pistachio cake cup",75],["كب تشيز كيك","Cheesecake cup",75]]},
-{n:["مالح","Savory"],i:[["ميني ساندوتش – علبة 12 قطعة","Mini sandwiches – box of 12",200],["ميني ساندوتش – علبة 24 قطعة","Mini sandwiches – box of 24",360],["ميني بيتزا (500 جرام)","Mini pizza (500 g)",250],["باتيه جبنة بيضاء بحبة البركة","White cheese pâté with nigella seeds",50],["باتيه بسطرمة وجبنة رومي","Pastrami & Roumi cheese pâté",65],["ميني باتيه علبة وسط","Mini pâté – medium box",380]]}
+const G=[
+{n:["كحك ونواشف","Kahk & Dry Sweets"],s:[
+[["كحك (بالكيلو)","Kahk (per kg)"],[["كحك سادة","Plain kahk",675],["كحك عين جمل","Walnut kahk",850],["كحك ملبن","Malban kahk",620],["كحك ملبن عين جمل","Malban & walnut kahk",720],["كحك عجمية","Agameya kahk",620],["كحك عجمية مكسرات","Agameya & nuts kahk",825],["كحك بندق","Hazelnut kahk",890],["كحك ملبن فستق","Pistachio malban kahk",900],["كحك مكسرات","Mixed nuts kahk",840],["كحك عجوة","Date kahk",600]]],
+[["بسكوت (بالكيلو)","Biscuits (per kg)"],[["بسكوت فانيليا","Vanilla biscuits",650],["بسكوت برتقال","Orange biscuits",650]]],
+[["غريبة (بالكيلو)","Ghoraiba (per kg)"],[["غريبة سادة","Plain ghoraiba",680],["غريبة لوز","Almond ghoraiba",930],["غريبة فستق","Pistachio ghoraiba",1250],["غريبة مشكل","Assorted ghoraiba",1100]]],
+[["معمول (بالكيلو)","Maamoul (per kg)"],[["معمول عجوة","Date maamoul",600],["معمول فستق","Pistachio maamoul",1350],["معمول عين جمل","Walnut maamoul",940],["معمول مشكل","Assorted maamoul",1150]]],
+[["سابليه ولانكشير (بالكيلو)","Sablé & Lankshir (per kg)"],[["لانكشير","Lankshir",580],["سابليه مربى وشيكولاتة","Jam & chocolate sablé",580]]],
+[["بيتي فور وسابليه (علبة)","Petit Four & Sablé (box)"],[["بيتي فور ديلوكس","Deluxe petit four",730],["بيتي فور زبدة","Butter petit four",700],["سابليه مكسرات","Nut sablé",1100]]],
+[["نواشف","Dry Sweets"],[["قطايف عجوة علبة 500 جرام","Date qatayef – 500 g box",175],["صوابع عجوة علبة 500 جرام","Date fingers – 500 g box",175],["بيتي فور حادق طبق 250 جرام","Savory petit four – 250 g plate",100],["قرصة بالبندق علبة 500 جرام","Hazelnut qorsa – 500 g box",225]]],
+[["سابليه (علبة 500 جرام)","Sablé (500 g box)"],[["سابليه مربى فراولة علبة 500 جرام","Strawberry jam sablé – 500 g",290],["سابليه مربى مشمش علبة 500 جرام","Apricot jam sablé – 500 g",290],["سابليه شيكولاتة علبة 500 جرام","Chocolate sablé – 500 g",290],["سابليه قرفة علبة 500 جرام","Cinnamon sablé – 500 g",290],["سابليه لوز علبة 500 جرام","Almond sablé – 500 g",325],["سابليه فستق علبة 500 جرام","Pistachio sablé – 500 g",375]]],
+[["بيتي فور","Petit Four"],[["لانكشير علبة 500 جرام","Lankshir – 500 g box",290],["بيتي فور جوز الهند والبرتقال علبة 400 جرام","Coconut & orange petit four – 400 g box",280],["بيتي فور بندق ولوز علبة 12 قطعة","Hazelnut & almond petit four – box of 12",220],["بيتي فور زبدة علبة 350 جرام","Butter petit four – 350 g box",275]]]
+]},
+{n:["حلويات","Sweets"],s:[
+[["ميني إكلير وشو وتارت","Mini Éclairs, Choux & Tarts"],[["ميني إكلير شيكولاتة علبة 12 قطعة","Chocolate mini éclair – box of 12",230],["ميني إكلير شيكولاتة علبة 20 قطعة","Chocolate mini éclair – box of 20",350],["ميني شو فاكهة ومكسرات علبة 12 قطعة","Fruit & nut mini choux – box of 12",230],["ميني شو فاكهة ومكسرات علبة 20 قطعة","Fruit & nut mini choux – box of 20",350],["ميني إكلير وميني شو علبة ميكس 20 قطعة","Mini éclair & choux mix – box of 20",350],["ميني تارت عين جمل بالكراميل وفواكه علبة ميكس 16 قطعة","Caramel walnut & fruit mini tart mix – box of 16",275],["ميني تارت عين جمل بالكراميل وفواكه علبة ميكس 36 قطعة","Caramel walnut & fruit mini tart mix – box of 36",500]]],
+[["براونيز","Brownies"],[["براونيز سادة بالقطعة","Plain brownie – each",60],["براونيز بعين الجمل بالقطعة","Walnut brownie – each",70]]],
+[["كوكيز","Cookies"],[["كوكيز فانيليا بقطع الشيكولاتة بالقطعة","Vanilla chocolate chip cookie – each",45],["كوكيز شيكولاتة بقطع الشيكولاتة بالقطعة","Chocolate chocolate chip cookie – each",45],["كوكيز بالشوفان بالقطعة","Oat cookie – each",50],["كوكيز بالشوفان والزبيب بالقطعة","Oat & raisin cookie – each",55],["كوكيز بالشوفان والبيكان بالقطعة","Oat & pecan cookie – each",65]]],
+[["سينامون رولز","Cinnamon Rolls"],[["سينامون رولز صوص أوريجينال بالبيكان بالقطعة","Cinnamon roll, original sauce with pecan – each",95],["سينامون رولز صوص شيكولاتة أو كراميل بالقطعة","Cinnamon roll, chocolate or caramel sauce – each",80],["ميني سينامون رولز صوص مشكل علبة 6 قطع","Mini cinnamon rolls, assorted sauces – box of 6",250],["ميني سينامون رولز صوص مشكل علبة 16 قطعة","Mini cinnamon rolls, assorted sauces – box of 16",475]]],
+[["تورتة","Cakes"],[["شيكولاتة","Chocolate",300,550],["شيكولاتة فادج","Chocolate fudge",350,600],["بلاك فورست","Black forest",325,575],["وايت فورست","White forest",325,575],["فواكه","Fruits",350,600],["مانجو","Mango",350,600],["فراولة","Strawberry",325,575],["تريليتشي","Tres leches",300,550],["ريد فيلفيت","Red velvet",300,550],["سينامون رولز (26 سم – 12 فرد)","Cinnamon rolls (26 cm – 12 persons)",800]],["المقاسات: 18 سم (4 أشخاص) – 24 سم (8 أشخاص)","Sizes: 18 cm (4 persons) – 24 cm (8 persons)"],[["18 سم","18 cm"],["24 سم","24 cm"]]],
+[["إنجلش كيك","English Cake"],[["إنجلش كيك فانيليا قالب","Vanilla English cake – loaf",350],["إنجلش كيك فانيليا بالمشمش والزبيب قالب","Vanilla apricot & raisin English cake – loaf",400],["إنجلش كيك فانيليا بالفستق قالب","Vanilla pistachio English cake – loaf",450],["إنجلش كيك ماربل قالب","Marble English cake – loaf",350],["إنجلش كيك شيكولاتة قالب","Chocolate English cake – loaf",375],["إنجلش كيك شيكولاتة بعين الجمل قالب","Chocolate walnut English cake – loaf",400],["إنجلش كيك برتقال قالب","Orange English cake – loaf",350]]],
+[["كب متنوع","Assorted Cups"],[["كب تشيز كيك (بلوبيري – كريز – كراميل)","Cheesecake cup (blueberry – cherry – caramel)",75,380],["كب بروفيترول","Profiterole cup",65,350],["كب مانجو كيك بالفستق","Mango pistachio cake cup",75,400],["كب تيراميسو","Tiramisu cup",80,400],["كب تريليتشي","Tres leches cup",65,350]],["السعر الأول للكب الفردي، والثاني للحجم العائلي","First price is the single cup, second is the family size"],[null,["عائلي","Family"]]]
+]},
+{n:["مالح","Savory"],s:[
+[["ميني بيتزا","Mini Pizza"],[["ميني بيتزا علبة 500 جرام","Mini pizza – 500 g box",250]]],
+[["ميني ساندوتش","Mini Sandwiches"],[["ميني ساندوتش علبة 12 قطعة","Mini sandwiches – box of 12",200],["ميني ساندوتش علبة 24 قطعة","Mini sandwiches – box of 24",360],["ميني ساندوتش علبة 30 قطعة","Mini sandwiches – box of 30",420],["ميني ساندوتش فراخ روستو بالقطعة","Roast chicken mini sandwich – each",30],["ميني ساندوتش لحمة باردة بالقطعة","Cold cuts mini sandwich – each",40]]],
+[["ميني كلوب ساندوتش","Mini Club Sandwiches"],[["ميني كلوب ساندوتش علبة صغيرة 6 قطع","Mini club sandwich – small box of 6",180],["ميني كلوب ساندوتش علبة وسط 16 قطعة","Mini club sandwich – medium box of 16",350],["ميني كلوب ساندوتش علبة كبيرة 24 قطعة","Mini club sandwich – large box of 24",480]]],
+[["باتيه","Pâté"],[["باتيه جبنة بيضاء بحبة البركة","White cheese & nigella seed pâté",50],["باتيه بسطرمة وجبنة رومي","Pastrami & Roumi cheese pâté",65],["باتيه سلامي وجبنة موتزريلا","Salami & mozzarella pâté",65],["باتيه رول سوسيس","Sausage roll pâté",70],["ميني باتيه علبة وسط","Mini pâté – medium box",380],["ميني باتيه علبة كبيرة","Mini pâté – large box",450]]]
+]},
+{n:["كاترينج","Catering"],s:[]}
 ];
-// [ar,en,price,qty,unit] unit p=piece, k=kg
+const CT={t:["كاترينج حلواني نادچا","NADJA Catering"],p:["ميني ساندوتش، تارت، ميني شو وإكلير، كب كيك وغيرهم للحفلات والمناسبات. الأسعار للحد الأدنى للكمية، ومع زيادة الكمية بنعمل خصم إضافي.","Mini sandwiches, tarts, mini choux and éclairs, cupcakes and more for parties and events. Prices are for the minimum quantity; larger orders get an extra discount."],
+n:[["الحجز قبل ميعاد التسليم بـ 5 أيام لحفلات أعياد الميلاد.","Book 5 days before delivery for birthday parties."],["الحجز قبل ميعاد التسليم بـ 15 يومًا لحفلات الخطوبة والأفراح.","Book 15 days before delivery for engagement parties and weddings."],["الأسعار لا تشمل التوصيل والديكور (Setup).","Prices do not include delivery or decoration (setup)."]],
+h:[["الصنف","Item"],["سعر القطعة","Price per piece"],["أقل كمية للطلب","Minimum order"]]};
 const C=[["ميني ساندوتش مشكل (فصوص رومي - روزبيف - بسطرمة وجبنة رومي - ميكس جبن شيدر)","Assorted mini sandwiches (Roumi cheese, roast beef, pastrami & Roumi cheese, cheddar mix)",13,40,"p"],["ميني ساندوتش لحمة باردة (تصنيع المحل)","Mini cold cuts sandwich (house-made)",40,30,"p"],["ميني ساندوتش فراخ روستو (تصنيع المحل)","Mini roast chicken sandwich (house-made)",30,30,"p"],["ميني ساندوتش بيف برجر (تصنيع المحل)","Mini beef burger sandwich (house-made)",35,30,"p"],["ميني ساندوتش فراخ ستربس","Mini chicken strips sandwich",30,30,"p"],["ميني ساندوتش شيش طاووق (تصنيع المحل)","Mini shish tawook sandwich (house-made)",30,30,"p"],["ميني كلوب ساندوتش (روستو بيف وروستو رومي)","Mini club sandwich (roast beef & roast Roumi)",25,30,"p"],["ميني كلوب ساندوتش (كافيار كريم وبيض)","Mini club sandwich (cream caviar & egg)",50,25,"p"],["ميني كلوب ساندوتش (كافيار وبيض)","Mini club sandwich (caviar & egg)",125,25,"p"],["ميني رول تورتيلا (روستو بيف - فراخ مدخنة)","Mini tortilla roll (roast beef – smoked chicken)",30,50,"p"],["سموك سالمون بايتس","Smoked salmon bites",75,20,"p"],["تارت سموك سالمون","Smoked salmon tart",100,20,"p"],["تارت جمبري","Shrimp tart",65,20,"p"],["ميني كب جمبري كوكتيل","Mini shrimp cocktail cup",75,25,"p"],["ميني بيتزا (فراخ - بسطرمة - سوسيس - ميكس جبن)","Mini pizza (chicken – pastrami – sausage – cheese mix)",10,100,"p"],["بيتي فور حادق","Savory petit four",350,2,"k"],["ميني تارت فواكه","Mini fruit tart",17,50,"p"],["ميني تارت عين جمل","Mini walnut tart",25,50,"p"],["ميني شو","Mini choux",17,50,"p"],["ميني إكلير","Mini éclair",17,50,"p"],["ميني براونيز","Mini brownies",20,50,"p"],["كب شيكولاتة","Chocolate cup",60,10,"p"],["كب كيك بالمانجو والفستق","Mango & pistachio cupcake",65,10,"p"],["كب كيك بالفراولة","Strawberry cupcake",50,10,"p"],["كب بروفيترول","Profiterole cup",60,10,"p"],["كب تريليتشي","Tres leches cup",55,10,"p"],["كب ريد فيلفيت","Red velvet cup",50,10,"p"],["كب تشيز كيك","Cheesecake cup",65,10,"p"],["كب تيراميسو","Tiramisu cup",70,10,"p"],["كب كيك (شيكولاتة أو فانيليا سادة)","Cupcake (plain chocolate or vanilla)",40,20,"p"],["كب كيك (فروستينج)","Cupcake (frosting)",75,10,"p"],["كب كيك (فروستينج وحشو)","Cupcake (frosting & filling)",115,10,"p"]];
-let lang='ar',cur=0,open=false;
-const $=id=>document.getElementById(id),A=lang=>lang=='ar'?0:1;
-const money=p=>lang=='ar'?p+' جنيه':p+' EGP';
-function tabs(){const t=$('tabs');t.innerHTML='';M.forEach((c,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=c.n[A(lang)];b.setAttribute('aria-selected',k==cur);b.onclick=()=>{cur=k;tabs();list()};t.appendChild(b)})}
-function list(){const c=M[cur],l=A(lang);$('list').innerHTML='<h3>'+c.n[l]+'</h3>'+(c.s?'<p class="sub">'+c.s[l]+'</p>':'')+'<div class="cols">'+c.i.map(r=>'<div class="row"><span>'+r[l]+'</span><b>'+money(r[2])+'</b></div>').join('')+'</div>'}
-function cat(){const l=A(lang),ar=lang=='ar';$('catBody').innerHTML=C.map(r=>{const k=r[4]=='k',pr=k?(ar?r[2]+' جنيه الكيلو':r[2]+' EGP / kg'):money(r[2]),q=k?(ar?r[3]+' كيلو':r[3]+' kg'):(ar?r[3]+(r[3]<=10?' قطع':' قطعة'):r[3]+' pcs');return'<tr><td>'+r[l]+'</td><td>'+pr+'</td><td>'+q+'</td></tr>'}).join('');$('catBtn').textContent=open?(ar?'إخفاء قائمة الكاترينج':'Hide catering menu'):(ar?'اعرض قائمة الكاترينج':'Show catering menu')}
-function apply(){const h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';document.title=lang=='ar'?'نادچا باتيسري':'NADJA Patisserie';document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[lang]);$('lang').textContent=lang=='ar'?'English':'العربية';tabs();list();cat()}
+const S=G.flatMap(x=>x.s).filter(x=>x[1].length).concat([[['كاترينج','Catering'],null]]);
+let lang='ar',g=0;
+const $=id=>document.getElementById(id),L=()=>lang=='ar'?0:1;
+const ad=s=>lang=='ar'?String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const money=p=>ad(lang=='ar'?p+' جنيه':p+' EGP');
+function tabs(){const t=$('tabs');t.innerHTML='';S.forEach((x,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=x[0][L()];b.setAttribute('aria-selected',k==g);b.onclick=()=>{g=k;tabs();secs()};t.appendChild(b)})}
+function row(r,lab){const l=L(),two=r[3]!=null;return'<div class="row"><span>'+ad(r[l])+'</span><div class="pr"><b>'+(two&&lab&&lab[0]?ad(lab[0][l])+': ':'')+money(r[2])+'</b>'+(two?'<small>'+(lab&&lab[1]?ad(lab[1][l])+': ':'')+money(r[3])+'</small>':'')+'</div></div>'}
+function cater(){const l=L(),ar=lang=='ar';
+ const rows=C.map(r=>{const k=r[4]=='k',pr=k?ad(ar?r[2]+' جنيه الكيلو':r[2]+' EGP / kg'):money(r[2]),q=k?ad(ar?r[3]+' كيلو':r[3]+' kg'):ad(ar?r[3]+(r[3]<=10?' قطع':' قطعة'):r[3]+' pcs');return'<tr><td>'+ad(r[l])+'</td><td>'+pr+'</td><td>'+q+'</td></tr>'}).join('');
+ return'<div class="cat wide"><h3>'+CT.t[l]+'</h3><p>'+CT.p[l]+'</p><ul>'+CT.n.map(x=>'<li>'+ad(x[l])+'</li>').join('')+'</ul><div class="tw"><table class="ct"><thead><tr>'+CT.h.map(x=>'<th>'+x[l]+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>'}
+function secs(){const l=L(),x=S[g];$('list').innerHTML=x[1]?'<div class="cat"><h3>'+x[0][l]+'</h3>'+(x[2]?'<p class="sub">'+ad(x[2][l])+'</p>':'')+x[1].map(r=>row(r,x[3])).join('')+'</div>':cater()}
+function apply(){const h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';document.title=lang=='ar'?'نادچا باتيسري':'NADJA Patisserie';document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=lang=='ar'?ad(e.dataset.ar):e.dataset.en);$('lang').textContent=lang=='ar'?'English':'العربية';tabs();secs()}
 $('lang').onclick=()=>{lang=lang=='ar'?'en':'ar';apply()};
-$('catBtn').onclick=()=>{open=!open;$('catList').hidden=!open;$('catBtn').setAttribute('aria-expanded',open);cat();if(open)$('catList').scrollIntoView({behavior:'smooth',block:'nearest'})};
 apply();
 </script>
 </body>
